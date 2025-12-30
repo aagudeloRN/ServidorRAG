@@ -1,0 +1,14 @@
+[
+    {
+        "question": "¿Cuáles son las 10 tendencias de Inteligencia Artificial para 2025?",
+        "ground_truth": "Las 10 tendencias son: 1) IA generativa multimodal, 2) Agentes autónomos, 3) IA en ciberseguridad, 4) Legislación y ética, 5) IA en salud, 6) Democratización del desarrollo (No-code), 7) IA cuántica, 8) Personalización extrema, 9) Sostenibilidad (Green AI), 10) Interfaz cerebro-computadora."
+    },
+    {
+        "question": "¿Qué impacto tendrá la IA en el mercado laboral según el informe?",
+        "ground_truth": "El informe sugiere que la IA transformará el mercado laboral automatizando tareas repetitivas y aumentando la productividad, pero también requerirá reskilling masivo de la fuerza laboral para adaptarse a nuevos roles centrados en la supervisión de IA."
+    },
+    {
+        "question": "¿Cómo ayuda la IA a la sostenibilidad ambiental?",
+        "ground_truth": "La IA contribuye a la sostenibilidad mediante la optimización de redes eléctricas, diseño de nuevos materiales más eficientes y monitoreo satelital de la deforestación y emisiones, conocido como 'Green AI'."
+    }
+]

@@ -1,0 +1,15 @@
+# Dependencias de base de datos
+psycopg2-binary
+
+# Para vigilar el sistema de archivos (watch_folder)
+watchdog
+
+# Para interactuar con Ollama (Qwen local)
+requests
+
+# Para leer y extraer texto de archivos PDF
+pypdf
+
+# Para gestión de configuración y validación
+python-dotenv
+pydantic

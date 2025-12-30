@@ -1,0 +1,24 @@
+[Unit]
+Description=MinerU PDF Parsing Service
+Documentation=https://github.com/opendatalab/MinerU
+After=network.target
+
+[Service]
+Type=simple
+User=aagudelo
+Group=aagudelo
+WorkingDirectory=/home/aagudelo/Test/ServidorRAG/mineru_service
+Environment="PATH=/home/aagudelo/mineru_env/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/home/aagudelo/mineru_env/bin/python /home/aagudelo/Test/ServidorRAG/mineru_service/mineru_server.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mineru
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

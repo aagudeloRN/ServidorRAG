@@ -1,0 +1,42 @@
+# System & OS
+.DS_Store
+Thumbs.db
+
+# Logs & PIDs
+*.log
+*.pid
+*_pid.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+mineru_env/
+venv/
+.venv/
+.pytest_cache/
+
+# Local Data & Temp
+rag_microservices/data/*
+!rag_microservices/data/.gitkeep
+tmp/
+temp/
+*.tmp
+
+# Environment Variables
+.env
+rag_microservices/.env
+rag_microservices/.env.local
+rag-frontend/.env
+rag-frontend/.env.local
+
+# Node/Frontend
+node_modules/
+dist/
+build/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+.env

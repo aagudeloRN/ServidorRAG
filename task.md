@@ -1,0 +1,110 @@
+# Lista de Tareas: Optimización RAG y Hardware
+
+- [x] Análisis del estado actual del proyecto <!-- id: 0 -->
+- [x] Creación del Plan de Implementación (`implementation_plan.md`) <!-- id: 1 -->
+- [x] Creación de Recomendaciones de Hardware (`HARDWARE_RECOMMENDATIONS.md`) <!-- id: 2 -->
+- [x] **Fase 1: Optimización de Recursos (Docker)** <!-- id: 3 -->
+  - [x] Ajustar límites de memoria en `docker-compose.yml` (Neo4j, Postgres, Worker) <!-- id: 4 -->
+  - [ ] Verificar salud del sistema con `smoke_test.sh` <!-- id: 5 -->
+- [ ] **Fase 2: Migración a LLM Local (Worker)** <!-- id: 6 -->
+  - [x] Configurar `LLM_PROVIDER=local` en `services/worker` <!-- id: 7 -->
+  - [x] Implementar lógica de fallback (Local -> OpenAI) para robustez <!-- id: 8 -->
+  - [x] Reconstruir worker para aplicar cambios de código (`docker compose build worker`) <!-- id: 17 -->
+  - [x] Aumentar `LOCAL_LLM_TIMEOUT` en `.env` (actualmente 60s, subir a 300s) <!-- id: 18 -->
+  - [x] Probar consulta con modelo local (Qwen/Llama) <!-- id: 9 -->
+  - [x] Probar consulta con modelo local (Qwen/Llama) <!-- id: 9 -->
+  - [x] Validar ingestión (Crash por VRAM en tablas, reintentar `ENABLE_TABLE_PROCESSING=false`) <!-- id: 10 -->
+- [ ] **Fase 3: Aceleración y Limpieza** <!-- id: 11 -->
+  - [x] Revisar y optimizar prompts de LightRAG para modelos locales <!-- id: 12 -->
+  - [ ] Implementar batching en embeddings (si es viable) <!-- id: 13 -->
+  - [x] Investigar soporte NPU (Intel Core Ultra detectado, priorizar iGPU Arc por ahora) <!-- id: 19 -->
+  - [x] Implementar tracking de contenido saltado (tablas/imágenes) en `curator_notes` <!-- id: 20 -->
+  - [x] Solucionar timeout de 360s en LightRAG (Mitigado con CHUNK_SIZE=300, documentado como deuda técnica) <!-- id: 21 -->
+  - [ ] Implementar batching en embeddings (Saltado por ahora) <!-- id: 13 -->
+- [ ] **Fase 4: Verificación Final** <!-- id: 14 -->
+  - [x] Benchmark de costos y tiempos (Comparativa vs Fase 5) <!-- id: 15 -->
+  - [x] Reporte final de optimización <!-- id: 16 -->
+- [x] **Fase 5: Telemetría y Dashboard** <!-- id: 22 -->
+  - [x] Diseñar esquema de base de datos para métricas (tokens/costos) <!-- id: 23 -->
+# Lista de Tareas: Optimización RAG y Hardware
+
+- [x] Análisis del estado actual del proyecto <!-- id: 0 -->
+- [x] Creación del Plan de Implementación (`implementation_plan.md`) <!-- id: 1 -->
+- [x] Creación de Recomendaciones de Hardware (`HARDWARE_RECOMMENDATIONS.md`) <!-- id: 2 -->
+- [x] **Fase 1: Optimización de Recursos (Docker)** <!-- id: 3 -->
+  - [x] Ajustar límites de memoria en `docker-compose.yml` (Neo4j, Postgres, Worker) <!-- id: 4 -->
+  - [ ] Verificar salud del sistema con `smoke_test.sh` <!-- id: 5 -->
+- [ ] **Fase 2: Migración a LLM Local (Worker)** <!-- id: 6 -->
+  - [x] Configurar `LLM_PROVIDER=local` en `services/worker` <!-- id: 7 -->
+  - [x] Implementar lógica de fallback (Local -> OpenAI) para robustez <!-- id: 8 -->
+  - [x] Reconstruir worker para aplicar cambios de código (`docker compose build worker`) <!-- id: 17 -->
+  - [x] Aumentar `LOCAL_LLM_TIMEOUT` en `.env` (actualmente 60s, subir a 300s) <!-- id: 18 -->
+  - [x] Probar consulta con modelo local (Qwen/Llama) <!-- id: 9 -->
+  - [x] Probar consulta con modelo local (Qwen/Llama) <!-- id: 9 -->
+  - [x] Validar ingestión (Crash por VRAM en tablas, reintentar `ENABLE_TABLE_PROCESSING=false`) <!-- id: 10 -->
+- [ ] **Fase 3: Aceleración y Limpieza** <!-- id: 11 -->
+  - [x] Revisar y optimizar prompts de LightRAG para modelos locales <!-- id: 12 -->
+  - [ ] Implementar batching en embeddings (si es viable) <!-- id: 13 -->
+  - [x] Investigar soporte NPU (Intel Core Ultra detectado, priorizar iGPU Arc por ahora) <!-- id: 19 -->
+  - [x] Implementar tracking de contenido saltado (tablas/imágenes) en `curator_notes` <!-- id: 20 -->
+  - [x] Solucionar timeout de 360s en LightRAG (Mitigado con CHUNK_SIZE=300, documentado como deuda técnica) <!-- id: 21 -->
+  - [ ] Implementar batching en embeddings (Saltado por ahora) <!-- id: 13 -->
+- [ ] **Fase 4: Verificación Final** <!-- id: 14 -->
+  - [x] Benchmark de costos y tiempos (Comparativa vs Fase 5) <!-- id: 15 -->
+  - [x] Reporte final de optimización <!-- id: 16 -->
+- [x] **Fase 5: Telemetría y Dashboard** <!-- id: 22 -->
+  - [x] Diseñar esquema de base de datos para métricas (tokens/costos) <!-- id: 23 -->
+  - [x] Implementar decoradores/middleware de telemetría en servicios <!-- id: 24 -->
+  - [x] Crear dashboard simple (Streamlit o HTML estático) para visualizar costos <!-- id: 25 -->
+  - [x] Integrar endpoints de telemetría en query_api para frontend React <!-- id: 26 -->
+  - [x] Verificar persistencia de métricas desde worker <!-- id: 27 -->
+
+- [ ] **Fase 6: Refactorización para Producción (Option B)** <!-- id: 28 -->
+  - [x] **Día 1: Worker y Manejo de Errores** <!-- id: 29 -->
+    - [x] Modularizar `services/worker/main.py` (Processors, Utils, Config) <!-- id: 30 -->
+    - [x] Implementar Logging Estructurado (JSON, Correlation IDs) <!-- id: 31 -->
+    - [x] Mejorar Gestión de Errores (Retry, Backoff, Clasificación) <!-- id: 32 -->
+    - [x] Verificar funcionamiento del Worker post-refactor <!-- id: 33 -->
+  - [x] **Día 2: Autenticación y Seguridad** <!-- id: 34 -->
+    - [x] Crear migración de base de datos para tabla `users` <!-- id: 38 -->
+    - [x] Implementar módulos de autenticación (JWT, password hashing) <!-- id: 39 -->
+    - [x] Crear endpoints de autenticación (/auth/login, /auth/refresh) <!-- id: 40 -->
+    - [x] Proteger endpoints existentes con dependencias de auth <!-- id: 41 -->
+    - [x] Implementar sistema de roles (admin, invitado) <!-- id: 42 -->
+    - [x] Crear tests de autenticación <!-- id: 43 -->
+  - [x] **Día 3: Refactorización Query API** <!-- id: 35 -->
+    - [x] Modularizar `main.py` en routers (query, documents, telemetry) <!-- id: 50 -->
+    - [x] Permitir acceso anónimo a RAG y documentos <!-- id: 51 -->
+  - [x] **Frontend Integration** <!-- id: 44 -->
+    - [x] Install dependencies (jwt-decode) <!-- id: 45 -->
+    - [x] Create AuthContext <!-- id: 46 -->
+    - [x] Create Login page <!-- id: 47 -->
+    - [x] Update API client with interceptors <!-- id: 48 -->
+    - [x] Protect routes in App.tsx <!-- id: 49 -->
+  - [x] **Día 4: Robustez (Rate Limiting, Health Checks)** <!-- id: 36 -->
+    - [x] Implementar Rate Limiting con `slowapi` <!-- id: 52 -->
+    - [x] Configurar límites para login y consultas anónimas <!-- id: 53 -->
+    - [x] Crear Health Checks profundos (DB, Neo4j) <!-- id: 54 -->
+  - [x] **Día 5: Testing y Documentación** <!-- id: 37 -->
+    - [x] Actualizar ARCHITECTURE.md (Reflejar routers y auth) <!-- id: 58 -->
+    - [x] Crear tests unitarios para nuevos routers (Auth, Health) <!-- id: 59 -->
+    - [x] Crear tests de integración (Flow completo RAG) <!-- id: 60 -->
+    - [x] Documentar API con Swagger/OpenAPI (Verificar auto-docs) <!-- id: 61 -->
+  - [x] **Fase 7: Visualización de Conocimiento** <!-- id: 55 -->
+    - [x] **Backend: Graph API** <!-- id: 62 -->
+      - [x] Crear `routers/graph.py` con endpoints básicos <!-- id: 63 -->
+      - [x] Implementar `/graph/overview` (grafo global) <!-- id: 64 -->
+      - [x] Implementar `/graph/document/{id}` (sub-grafo) <!-- id: 65 -->
+      - [x] Implementar `/graph/entities/top` (entidades frecuentes) <!-- id: 66 -->
+    - [x] **Frontend: Knowledge Graph Explorer** <!-- id: 67 -->
+      - [x] Instalar `react-force-graph` <!-- id: 68 -->
+      - [x] Crear página `GraphExplorer.tsx` <!-- id: 69 -->
+      - [x] Integrar con API `/graph/overview` <!-- id: 70 -->
+      - [x] Implementar interacciones (zoom, click en nodos) <!-- id: 71 -->
+    - [ ] **Frontend: Knowledge Sidebar** <!-- id: 72 -->
+      - [ ] Crear componente `EntitySidebar` <!-- id: 73 -->
+      - [ ] Integrar en `DocumentDetail.tsx` <!-- id: 74 -->
+      - [ ] Conectar con `/graph/document/{id}` <!-- id: 75 -->
+    - [ ] **Opcional: Deep Insights (GraphRAG Chat++)** <!-- id: 76 -->
+      - [ ] Investigar integración de búsqueda por grafo en LightRAG <!-- id: 77 -->
+      - [ ] Modificar lógica de query en `query.py` <!-- id: 78 -->
