@@ -22,6 +22,7 @@ COPY services/worker/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install "mineru[core]"
 RUN pip install "docling"
+RUN pip install pymupdf4llm
 
 # Copiar el resto del código de la aplicación
 COPY . .

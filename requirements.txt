@@ -12,3 +12,6 @@ watchfiles>=0.21.0
 openai>=1.52.0
 pypdf>=4.2.0
 docling>=0.4.3
+ragas>=0.1.0
+datasets>=2.14.0
+langchain-openai>=0.0.5

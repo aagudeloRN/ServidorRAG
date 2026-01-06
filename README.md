@@ -52,3 +52,32 @@ curl -X POST http://localhost:8100/query \
 - ✅ **Persistencia**: Volumen compartido `/app/data` para garantizar acceso a archivos.
 - ✅ **LLM Híbrido**: Qwen (Local) para descomposición/metadatos + OpenAI para síntesis final.
 - ✅ **Estabilidad**: Parches para Timeout de LightRAG y limpieza robusta de JSON local.
+
+---
+
+## 📚 Documentación Completa
+
+### **Índice Principal**
+📖 **[Índice de Documentación](docs/INDEX.md)** - Navegación completa de toda la documentación
+
+### **Documentos Clave**
+- 🏗️ [Arquitectura del Sistema](ARCHITECTURE.md) - Arquitectura técnica detallada
+- 📋 [Base de Conocimiento](PROJECT_KB.md) - Historial completo y decisiones
+- 🚀 [Plan de Optimización 2026](.gemini/brain/*/implementation_plan.md) - Plan ejecutivo activo
+
+### **Guías y Referencia**
+- [Deployment a Producción](docs/production_deployment_guide.md)
+- [Plan de Testing](docs/comprehensive_test_plan.md)
+- [Hardware Recomendado](HARDWARE_RECOMMENDATIONS.md)
+- [Troubleshooting](docs/troubleshooting_logs.md)
+
+---
+
+## 🤝 Contribución
+
+Consulta el [Índice de Documentación](docs/INDEX.md) para entender la estructura del proyecto y cómo contribuir.
+
+---
+
+**Última actualización:** 2026-01-06
+

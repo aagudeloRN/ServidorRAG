@@ -1,0 +1,35 @@
+[
+  {
+    "user_input":"\u00bfCu\u00e1les son las 10 tendencias de Inteligencia Artificial para 2025?",
+    "retrieved_contexts":[
+
+    ],
+    "response":"{\n  \"tendencias_ia_2025\": [\n    {\n      \"nombre\": \"Aprendizaje profundo y aprendizaje por refuerzo\",\n      \"descripci\u00f3n\": \"El aprendizaje profundo se seguir\u00e1 perfeccionando, permitiendo sistemas m\u00e1s sofisticados. El aprendizaje por refuerzo tambi\u00e9n avanzar\u00e1, mejorando la capacidad de las m\u00e1quinas para tomar decisiones en entornos complejos.\"\n    },\n    {\n      \"nombre\": \"Inteligencia Artificial \u00e9tica y responsable\",\n      \"descripci\u00f3n\": \"Se espera un mayor \u00e9nfasis en el desarrollo de IA \u00e9tica y responsable, con regulaciones m\u00e1s estrictas y pr\u00e1cticas de transparencia para garantizar que la tecnolog\u00eda se utilice de manera segura y justa.\"\n    },\n    {\n      \"nombre\": \"IA en la nube\",\n      \"descripci\u00f3n\": \"La IA se integrar\u00e1 a\u00fan m\u00e1s en las plataformas de la nube, permitiendo a las empresas acceder a recursos de procesamiento de alto rendimiento sin necesidad de inversiones significativas en infraestructura.\"\n    },\n    {\n      \"nombre\": \"IA y realismo virtual\",\n      \"descripci\u00f3n\": \"La IA se utilizar\u00e1 para mejorar la interacci\u00f3n humana con el realismo virtual, creando experiencias m\u00e1s inmersivas y realistas en aplicaciones como juegos, simulaciones y educaci\u00f3n.\"\n    },\n    {\n      \"nombre\": \"IA y sostenibilidad\",\n      \"descripci\u00f3n\": \"Se aplicar\u00e1 la IA a problemas de sostenibilidad, como el monitoreo del clima, la gesti\u00f3n de recursos naturales y la optimizaci\u00f3n de la eficiencia energ\u00e9tica en edificios e industrias.\"\n    },\n    {\n      \"nombre\": \"IA y atenci\u00f3n m\u00e9dica\",\n      \"descripci\u00f3n\": \"La IA se utilizar\u00e1 para mejorar la detecci\u00f3n temprana de enfermedades, el diagn\u00f3stico y la personalizaci\u00f3n del tratamiento, mejorando as\u00ed la calidad y eficiencia de los servicios de salud.\"\n    },\n    {\n      \"nombre\": \"IA y rob\u00f3tica colaborativa\",\n      \"descripci\u00f3n\": \"Las m\u00e1quinas y robots se integrar\u00e1n m\u00e1s estrechamente con humanos en entornos laborales, utilizando la IA para mejorar la seguridad, eficiencia y productividad.\"\n    },\n    {\n      \"nombre\": \"IA y educaci\u00f3n\",\n      \"descripci\u00f3n\": \"La IA se utilizar\u00e1 para personalizar el aprendizaje, adapt\u00e1ndose a las necesidades individuales de los estudiantes y mejorando la calidad del proceso educativo.\"\n    },\n    {\n      \"nombre\": \"IA y finanzas\",\n      \"descripci\u00f3n\": \"Se aplicar\u00e1 la IA en \u00e1reas como la gesti\u00f3n de carteras, an\u00e1lisis financiero, prevenci\u00f3n de fraudes y asesoramiento personalizado, transformando el sector financiero.\"\n    },\n    {\n      \"nombre\": \"IA y seguridad\",\n      \"descripci\u00f3n\": \"La IA se utilizar\u00e1 para mejorar la detecci\u00f3n y respuesta a amenazas en sistemas de seguridad, tanto en entornos f\u00edsicos como digitales, protegiendo mejor los datos e infraestructuras cr\u00edticas.\"\n    }\n  ]\n}",
+    "reference":"Las 10 tendencias son: 1) IA generativa multimodal, 2) Agentes aut\u00f3nomos, 3) IA en ciberseguridad, 4) Legislaci\u00f3n y \u00e9tica, 5) IA en salud, 6) Democratizaci\u00f3n del desarrollo (No-code), 7) IA cu\u00e1ntica, 8) Personalizaci\u00f3n extrema, 9) Sostenibilidad (Green AI), 10) Interfaz cerebro-computadora.",
+    "faithfulness":0.0,
+    "answer_relevancy":0.906413631,
+    "context_precision":0.0
+  },
+  {
+    "user_input":"\u00bfQu\u00e9 impacto tendr\u00e1 la IA en el mercado laboral seg\u00fan el informe?",
+    "retrieved_contexts":[
+
+    ],
+    "response":"{\n  \"impacto_ia_en_el_mercado_laboral\": [\n    {\n      \"cambio_en_la_demanda_de_trabajadores\": \"Se espera que ciertos sectores experimenten un aumento en la demanda de trabajadores debido a la necesidad de supervisar y mantener sistemas de IA.\",\n      \"nuevos_rol_trabajo\": \"La IA generar\u00e1 nuevos roles laborales relacionados con el desarrollo, implementaci\u00f3n y mantenimiento de sistemas de inteligencia artificial.\",\n      \"reducci\u00f3n_de_trabajos_repetitivos\": \"Se prev\u00e9 una disminuci\u00f3n en los trabajos repetitivos o rutinarios que pueden ser automatizados por la IA.\"\n    }\n  ]\n}",
+    "reference":"El informe sugiere que la IA transformar\u00e1 el mercado laboral automatizando tareas repetitivas y aumentando la productividad, pero tambi\u00e9n requerir\u00e1 reskilling masivo de la fuerza laboral para adaptarse a nuevos roles centrados en la supervisi\u00f3n de IA.",
+    "faithfulness":0.0,
+    "answer_relevancy":0.9013619335,
+    "context_precision":0.0
+  },
+  {
+    "user_input":"\u00bfC\u00f3mo ayuda la IA a la sostenibilidad ambiental?",
+    "retrieved_contexts":[
+
+    ],
+    "response":"{\n  \"Respuesta\": [\n    {\n      \"Punto\": \"Optimizaci\u00f3n energ\u00e9tica\",\n      \"Descripci\u00f3n\": \"La IA puede analizar patrones de consumo energ\u00e9tico y optimizar el uso de recursos, reduciendo la huella de carbono.\"\n    },\n    {\n      \"Punto\": \"Predicci\u00f3n clim\u00e1tica\",\n      \"Descripci\u00f3n\": \"Ayuda en la predicci\u00f3n de eventos clim\u00e1ticos extremos, permitiendo una respuesta m\u00e1s r\u00e1pida y eficiente a las emergencias ambientales.\"\n    },\n    {\n      \"Punto\": \"Monitoreo ecol\u00f3gico\",\n      \"Descripci\u00f3n\": \"Permite el seguimiento en tiempo real de la salud del medio ambiente, ayudando a identificar \u00e1reas problem\u00e1ticas r\u00e1pidamente.\"\n    },\n    {\n      \"Punto\": \"Reciclaje y gesti\u00f3n de residuos\",\n      \"Descripci\u00f3n\": \"Optimiza los procesos de reciclaje y gesti\u00f3n de residuos, minimizando el impacto ambiental y maximizando la reutilizaci\u00f3n de materiales.\"\n    },\n    {\n      \"Punto\": \"Automatizaci\u00f3n en agricultura\",\n      \"Descripci\u00f3n\": \"Ayuda a mejorar la eficiencia en la agricultura mediante el uso de drones y sensores, reduciendo el uso de agua y fertilizantes.\"\n    }\n  ]\n}",
+    "reference":"La IA contribuye a la sostenibilidad mediante la optimizaci\u00f3n de redes el\u00e9ctricas, dise\u00f1o de nuevos materiales m\u00e1s eficientes y monitoreo satelital de la deforestaci\u00f3n y emisiones, conocido como 'Green AI'.",
+    "faithfulness":0.0,
+    "answer_relevancy":0.8642197969,
+    "context_precision":0.0
+  }
+]

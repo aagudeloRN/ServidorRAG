@@ -336,13 +336,16 @@ async def openai_embedding_func(texts: List[str]) -> List[List[float]]:
         logger.error(f"Error calling OpenAI Embedding: {e}")
         return [[] for _ in texts]
 
-async def cohere_rerank_func(query: str, documents: List[str], top_k: int = 10) -> List[int]:
+async def cohere_rerank_func(query: str, documents: List[str], top_k: int = 10, **kwargs) -> List[int]:
     """
     Rerank documents using Cohere's rerank API.
     Returns a list of indices representing the reordered documents.
     """
     import cohere
     from services.worker.config import COHERE_API_KEY
+
+    # Handle top_n vs top_k (LightRAG compatibility)
+    limit = kwargs.get("top_n", top_k)
     
     if not COHERE_API_KEY:
         logger.warning("COHERE_API_KEY not configured, skipping rerank")
@@ -355,7 +358,7 @@ async def cohere_rerank_func(query: str, documents: List[str], top_k: int = 10) 
             model="rerank-multilingual-v3.0",  # Multilingual support for Spanish and other languages
             query=query,
             documents=documents,
-            top_n=min(top_k, len(documents))
+            top_n=min(limit, len(documents))
         )
         # Return indices in the reranked order
         return [r.index for r in result.results]

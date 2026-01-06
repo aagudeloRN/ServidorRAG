@@ -25,3 +25,4 @@ slowapi
 neo4j
 sse-starlette
 cohere
+cohere>=4.37

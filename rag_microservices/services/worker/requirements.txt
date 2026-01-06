@@ -7,3 +7,4 @@ python-json-logger
 lightrag-hku
 huggingface_hub
 tqdm
+cohere>=4.37

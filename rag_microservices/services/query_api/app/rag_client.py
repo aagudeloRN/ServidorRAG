@@ -27,7 +27,7 @@ from services.common.llm_telemetry import track_llm_usage  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
-async def cohere_rerank_func(query: str, documents: List[str], top_k: int = 10) -> List[int]:
+async def cohere_rerank_func(query: str, documents: List[str], top_k: int = 10, **kwargs) -> List[int]:
     """
     Rerank documents using Cohere's rerank API (multilingual v3.0).
     Returns a list of indices representing the reordered documents.
@@ -35,6 +35,9 @@ async def cohere_rerank_func(query: str, documents: List[str], top_k: int = 10) 
     import cohere
     import os
     
+    # Handle top_n vs top_k (LightRAG compatibility)
+    limit = kwargs.get("top_n", top_k)
+
     cohere_api_key = os.getenv("COHERE_API_KEY")
     if not cohere_api_key:
         logger.warning("COHERE_API_KEY not configured, skipping rerank")
@@ -46,7 +49,7 @@ async def cohere_rerank_func(query: str, documents: List[str], top_k: int = 10) 
             model="rerank-multilingual-v3.0",
             query=query,
             documents=documents,
-            top_n=min(top_k, len(documents))
+            top_n=min(limit, len(documents))
         )
         return [r.index for r in result.results]
     except Exception as e:
@@ -125,7 +128,7 @@ async def run_query(
             # Estimación de tokens (LightRAG no retorna usage directo)
             # Aproximación: Question ~= tokens_input, Result ~= tokens_output
             tracker["tokens_input"] = len(question) // 4
-            tracker["tokens_output"] = len(result) // 4
+            tracker["tokens_output"] = len(result) // 4 if result else 0
             
             return result
         except Exception as e:
