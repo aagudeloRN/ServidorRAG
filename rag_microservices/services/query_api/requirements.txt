@@ -26,3 +26,5 @@ neo4j
 sse-starlette
 cohere
 cohere>=4.37
+rank-bm25
+sentence-transformers
