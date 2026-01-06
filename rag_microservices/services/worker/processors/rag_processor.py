@@ -54,7 +54,7 @@ from services.worker.config import (
     LOCAL_LLM_TEMPERATURE, ENABLE_MULTIMODAL_IMAGES, LLM_MODEL,
     MULTIMODAL_MODEL_PREFIXES, WORKING_DIR, PARSER, ENABLE_IMAGE_PROCESSING,
     ENABLE_TABLE_PROCESSING, ENABLE_EQUATION_PROCESSING, INCLUDE_CAPTIONS,
-    CONTEXT_FILTER_CONTENT_TYPES, EMBEDDING_DIM, OPENAI_API_KEY,
+    CONTEXT_FILTER_CONTENT_TYPES, EMBEDDING_DIM, EMBEDDING_MODEL, OPENAI_API_KEY,
     ENABLE_TABLE_SIMPLIFICATION, TABLE_MAX_ROWS, TABLE_MAX_COLS, TABLE_MAX_CHARS,
     build_lightrag_kwargs
 )
@@ -325,12 +325,24 @@ async def local_llm_model_func(prompt: str, system_prompt: Optional[str] = None,
         return await openai_llm_model_func(prompt, system_prompt, image_data, **kwargs)
 
 async def openai_embedding_func(texts: List[str]) -> List[List[float]]:
+    """
+    OpenAI Embeddings with configurable model
+    Default: text-embedding-3-small (1536 dims, $0.02/1M tokens)
+    """
+    from services.worker.config import EMBEDDING_MODEL
+    
     client = openai.AsyncOpenAI(api_key=OPENAI_API_KEY)
     try:
         response = await client.embeddings.create(
             input=texts,
-            model="text-embedding-ada-002"
+            model=EMBEDDING_MODEL  # Configurable: text-embedding-3-small or ada-002
         )
+        
+        # Track embedding usage for telemetry
+        total_tokens = sum(len(text.split()) for text in texts)  # Approximate
+        from services.worker.token_tracker import add_embedding_usage
+        add_embedding_usage(total_tokens)
+        
         return [d.embedding for d in response.data]
     except Exception as e:
         logger.error(f"Error calling OpenAI Embedding: {e}")
