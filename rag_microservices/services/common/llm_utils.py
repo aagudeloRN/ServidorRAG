@@ -22,25 +22,25 @@ Analiza el siguiente texto extraído de las primeras páginas de un documento ac
 Actúa como un bibliotecario experto y devuelve ÚNICAMENTE un objeto JSON con esta estructura:
 
 {{
-  "title": "El título completo del documento",
-  "corporate_author": "Autor corporativo o institucional (ej. 'McKinsey & Company') o null",
-  "individual_authors": ["Autor 1", "Autor 2"],
+  "title": "El título completo del documento (limpio)",
+  "corporate_author": "AUTOR CORPORATIVO O INSTITUCIONAL EN MAYÚSCULAS o null",
+  "individual_authors": [{{"name": "Nombre Apellido"}}],
   "publication_year": 2025,
   "summary_abstract": "Resumen ejecutivo conciso en español (máximo 400 palabras)",
-  "keywords_ocde": ["keyword1", "keyword2", "keyword3"]
+  "keywords_ocde": ["frase clave 1", "frase clave 2", "frase clave 3"]
 }}
 
-Reglas:
-- title: título completo del documento
-- corporate_author: autor corporativo/institución o null
-- individual_authors: lista de autores o lista vacía []
-- publication_year: año como número entero (1800-2100)
-- summary_abstract: resumen en español, máximo 400 palabras
-- keywords_ocde: 5-10 keywords en inglés basadas en Macrotesauro OCDE
+Reglas CRÍTICAS de Calidad:
+1. title: Título limpio. Elimina "Borrador", "Volumen", "Confidencial". Prioriza el título principal.
+2. corporate_author: DEBE ser la organización principal dueña del documento. SIEMPRE EN MAYÚSCULAS SOSTENIDAS (ej: "BANCO MUNDIAL", "UNESCO", "MINISTERIO DE TIC").
+3. individual_authors: Lista de objetos con nombres de personas reales. NO incluyas organizaciones aquí.
+4. publication_year: Año de publicación (Copyright o fecha del texto). Entero 4 dígitos.
+5. keywords_ocde: Extrae 5-8 conceptos clave usando vocabulario controlado tipo Macrotesauro OCDE/UNESCO. PREFIERE FRASES COMPUESTAS (ej: "INTELIGENCIA ARTIFICIAL GENERATIVA", "TRANSFORMACION DIGITAL", "POLITICA PUBLICA") sobre palabras sueltas.
+6. summary_abstract: Resumen profesional en español.
 
 Texto del documento:
 ---
-{text_content[:3000]}
+{text_content[:4000]}
 ---
 
 Responde SOLO con el JSON, sin texto adicional.

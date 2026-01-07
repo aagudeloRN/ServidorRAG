@@ -132,7 +132,7 @@ class PyMuPDFParser:
         """
         # Autor corporativo tiene prioridad
         if doc_metadata.get('corporate_author'):
-            return doc_metadata['corporate_author']
+            return doc_metadata['corporate_author'].upper()
         
         # Autores individuales
         authors = doc_metadata.get('individual_authors', [])
