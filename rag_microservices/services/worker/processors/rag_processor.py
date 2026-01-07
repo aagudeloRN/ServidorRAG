@@ -9,21 +9,43 @@ from collections import defaultdict
 from typing import Optional, List, Dict, Any, Tuple
 
 # CRITICAL: Monkey-patch BEFORE importing raganything
-# This replaces MineruParser with external HTTP service
+# This replaces MineruParser with our local PyMuPDFParser
 try:
     import sys
-    sys.path.insert(0, '/app/services/worker/processors')
-    from external_mineru_parser import ExternalMinerUParser
+    # Import our local parser
+    from services.worker.processors.pymupdf_parser import PyMuPDFParser
     
+    # Adapter to make PyMuPDFParser look like MineruParser to RAGAnything
+    class PyMuPDFAdapter:
+        def __init__(self, *args, **kwargs):
+            self.parser = PyMuPDFParser()
+            logger.info("Initialized PyMuPDFAdapter (Replacing MineruParser)")
+            
+        def parse_pdf(self, pdf_path, **kwargs):
+            """Adapter method matching MineruParser signature"""
+            # NOTE: We don't have doc_metadata here, so we pass empty dict.
+            # Ideally context should be passed, but for now we fallback to basic parsing.
+            # The enrichment happened inside parse_document, which we call here.
+            # We rely on pymupdf_parser handling missing metadata gracefully.
+            logger.info(f"PyMuPDFAdapter: Parsing {pdf_path}")
+            return self.parser.parse_document(str(pdf_path), {})
+
+        def parse_image(self, *args, **kwargs):
+             raise NotImplementedError("Image parsing not supported in PyMuPDFAdapter")
+             
+        def parse_office_doc(self, *args, **kwargs):
+             raise NotImplementedError("Office parsing not supported in PyMuPDFAdapter")
+
     # Import raganything.parser module
     from raganything import parser as rag_parser
     
     # Replace MineruParser class BEFORE RAGAnything is imported
-    rag_parser.MineruParser = ExternalMinerUParser
-    print("[PATCH] RAG-Anything patched to use external MinerU service at http://172.17.0.1:8200")
+    rag_parser.MineruParser = PyMuPDFAdapter
+    print("[PATCH] RAG-Anything patched to use local PyMuPDFParser")
+    
 except Exception as e:
-    print(f"[PATCH ERROR] Could not patch RAG-Anything for external MinerU: {e}")
-    print("[PATCH ERROR] Falling back to local MinerU (may have multiprocessing issues)")
+    print(f"[PATCH ERROR] Could not patch RAG-Anything for PyMuPDFParser: {e}")
+    # Fallback to original behavior (might fail if MinerU service is needed)
 
 # CRITICAL: Monkey-patch LightRAG timeout to prevent 360s limit
 try:
