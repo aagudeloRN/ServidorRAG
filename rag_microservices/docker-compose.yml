@@ -149,6 +149,21 @@ services:
         limits:
           memory: 512M
 
+  frontend:
+    build:
+      context: ../rag-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8100/auth
+    depends_on:
+      - query_api
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
 volumes:
   pgdata:
   neo4jdata:
