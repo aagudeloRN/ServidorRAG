@@ -1,31 +1,40 @@
+# Core FastAPI
 fastapi
 uvicorn[standard]
+pydantic
+pydantic-settings
+
+# Database
 redis
-python-dotenv
-requests
+psycopg2-binary
+sqlalchemy
+neo4j
+
+# Authentication & Security
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 bcrypt==4.0.1
 python-multipart==0.0.6
+
+# LLM & RAG
 openai
-pydantic
-pydantic-settings
-psycopg2-binary
-sqlalchemy
+google-generativeai
 lightrag-hku
 git+https://github.com/HKUDS/RAG-Anything.git
-docling
-pypdf
+
+# Search & Retrieval (NEW - Fase 1)
+rank-bm25
+sentence-transformers
+
+# Utilities
+python-dotenv
+requests
 python-json-logger
 email-validator
+slowapi
+sse-starlette
+
+# Testing
 pytest
 httpx
 pytest-asyncio
-slowapi
-neo4j
-sse-starlette
-cohere
-cohere>=4.37
-rank-bm25
-sentence-transformers
-google-generativeai
