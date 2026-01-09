@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 import os
 
 from .config import get_settings
-from .routers import query, documents, telemetry, ingestion, auth, users, health, graph
+from .routers import query, documents, telemetry, ingestion, auth, users, health, graph, projects
 from .core.limiter import limiter
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -34,8 +34,14 @@ app.include_router(ingestion.router)
 app.include_router(health.router)
 app.include_router(telemetry.router)
 app.include_router(graph.router)
+app.include_router(projects.router)
 
 # Mount static files for documents (PDFs)
 documents_path = os.getenv("DOCUMENTS_PATH", "/data/documents")
 if os.path.exists(documents_path):
     app.mount("/documents", StaticFiles(directory=documents_path), name="documents")
+
+# Mount static files for thumbnails
+thumbnails_path = os.getenv("THUMBNAILS_PATH", "/app/data/thumbnails")
+if os.path.exists(thumbnails_path):
+    app.mount("/thumbnails", StaticFiles(directory=thumbnails_path), name="thumbnails")

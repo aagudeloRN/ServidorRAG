@@ -12,15 +12,17 @@ Costos estimados (320 queries/mes):
 - Total: ~$0.09/mes
 """
 import os
-import time
 import asyncio
-from typing import List, Optional
+import json
+from typing import List, Optional, Dict, Any
 from openai import AsyncOpenAI
 import google.generativeai as genai
-import logging
-import json
-
-logger = logging.getLogger(__name__)
+from services.worker.utils.logger import logger
+from services.worker.config import (
+    GEMINI_API_KEY, OPENAI_API_KEY,
+    LLM_TEMPERATURE_DECOMP, LLM_TEMPERATURE_SYNTHESIS,
+    LLM_MAX_TOKENS_DECOMP, LLM_MAX_TOKENS_SYNTHESIS
+)
 
 class LLMRouter:
     """
@@ -29,13 +31,12 @@ class LLMRouter:
     
     def __init__(self):
         # OpenAI para decomposition
-        self.openai = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        self.openai = AsyncOpenAI(api_key=OPENAI_API_KEY)
         
         # Gemini para synthesis
         try:
-            gemini_key = os.getenv("GEMINI_API_KEY")
-            if gemini_key:
-                genai.configure(api_key=gemini_key)
+            if GEMINI_API_KEY:
+                genai.configure(api_key=GEMINI_API_KEY)
                 self.gemini = genai.GenerativeModel("gemini-2.0-flash-exp")
                 self.gemini_enabled = True
                 logger.info("Gemini API configured successfully")
@@ -49,7 +50,7 @@ class LLMRouter:
         # Rate limiting para Gemini (15 RPM free tier)
         self.gemini_rpm_limit = 15
         self.gemini_calls_this_minute = 0
-        self.minute_start = time.time()
+        self.minute_start = asyncio.get_event_loop().time() # Use asyncio's time for async context
         
         logger.info(
             f"LLM Router initialized",
@@ -84,12 +85,15 @@ Reglas:
         try:
             response = await self.openai.chat.completions.create(
                 model="gpt-4o-mini",
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": query}
-                ],
-                temperature=0.3,
-                max_tokens=200,
+                messages=[{
+                "role": "system",
+                "content": "Descompón la siguiente pregunta en 3-5 sub-preguntas atómicas. Responde solo con JSON: {\"sub_queries\": [...]}"
+            }, {
+                "role": "user",
+                "content": query
+            }],
+            temperature=LLM_TEMPERATURE_DECOMP,  # From config
+            max_tokens=LLM_MAX_TOKENS_DECOMP,  # From config
                 response_format={"type": "json_object"}
             )
             

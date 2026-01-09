@@ -3,15 +3,17 @@ Query Decomposition Module - Descompone preguntas complejas en sub-queries.
 
 Uso en query_api para mejorar precisión de respuestas multi-faceta.
 """
-import re
 from typing import List, Dict, Any
 import requests
 import os
+import json
 from .llm_telemetry import track_llm_usage
+from services.worker.config import (
+    LOCAL_LLM_BASE_URL, LOCAL_LLM_MODEL, LOCAL_LLM_TIMEOUT, LOCAL_LLM_TEMPERATURE,
+    LLM_TEMPERATURE_DECOMP, LLM_MAX_TOKENS_FULL
+)
 
-LOCAL_LLM_BASE_URL = os.getenv("LOCAL_LLM_BASE_URL", "http://host.docker.internal:11434")
-LOCAL_LLM_MODEL = os.getenv("LOCAL_LLM_MODEL", "qwen2.5:7b")
-LOCAL_LLM_TIMEOUT = int(os.getenv("LOCAL_LLM_TIMEOUT", "30"))
+# Note: LOCAL_LLM_* already defined in config.py
 
 
 async def decompose_query(question: str) -> List[str]:
@@ -52,7 +54,7 @@ Reglas:
         ],
         "stream": False,
         "format": "json",
-        "options": {"temperature": 0.3}
+        "options": {"temperature": LLM_TEMPERATURE_DECOMP}  # From config instead of 0.3
     }
     
     with track_llm_usage(
@@ -167,8 +169,8 @@ Respuesta final en markdown:"""
                     {"role": "system", "content": "Eres un asistente de investigación que sintetiza información de múltiples fuentes de manera precisa y concisa."},
                     {"role": "user", "content": synthesis_prompt}
                 ],
-                temperature=0.3,
-                max_tokens=1500
+                temperature=LLM_TEMPERATURE_DECOMP,  # From config instead of 0.3
+                max_tokens=LLM_MAX_TOKENS_FULL  # From config instead of 1500
             )
             
             # Trackear tokens reales de OpenAI

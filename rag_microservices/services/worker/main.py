@@ -12,12 +12,14 @@ sys.path.insert(0, rag_source_path)
 from services.worker.utils.logger import logger
 from services.worker.utils.db_helpers import get_validated_documents
 from services.worker.processors.rag_processor import process_document_with_rag, initialize_rag_anything
+from services.worker.config import WORKER_BACKOFF_DELAYS, WORKER_DOC_DELAY
 
 async def async_worker_loop():
     """Main worker loop with exponential backoff and graceful shutdown."""
     initialize_rag_anything()
     
-    backoff_delays = [30, 60, 120, 300]  # 30s, 1m, 2m, 5m max
+    # Use centralized backoff delays from config
+    backoff_delays = WORKER_BACKOFF_DELAYS  # From config instead of hardcoded
     current_backoff_index = 0
     
     logger.info("Worker iniciado. Buscando documentos validados para procesar con RAG...")
@@ -32,8 +34,8 @@ async def async_worker_loop():
                 
                 for doc in documents_to_process:
                     await process_document_with_rag(doc)
-                    # Small delay between documents to avoid overwhelming services
-                    await asyncio.sleep(2)
+                    # Use centralized document delay from config
+                    await asyncio.sleep(WORKER_DOC_DELAY)  # From config instead of hardcoded 2
             else:
                 delay = backoff_delays[min(current_backoff_index, len(backoff_delays) - 1)]
                 logger.info(f"No hay documentos validados pendientes. Esperando {delay}s...")

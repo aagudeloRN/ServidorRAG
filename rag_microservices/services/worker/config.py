@@ -15,7 +15,63 @@ LIGHTRAG_STORAGE_TYPE = os.getenv("LIGHTRAG_STORAGE_TYPE", "postgres_neo4j")
 LIGHTRAG_PG_CONNECTION_STRING = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 LIGHTRAG_NEO4J_URI = os.getenv("LIGHTRAG_NEO4J_URI")
 LIGHTRAG_NEO4J_USERNAME = os.getenv("LIGHTRAG_NEO4J_USERNAME")
-LIGHTRAG_NEO4J_PASSWORD = os.getenv("LIGHTRAG_NEO4J_PASSWORD")
+LIGHTRAG_NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "neo4jpassword")
+
+# ============================================
+# LLM CONFIGURATION (Centralized)
+# ============================================
+
+# Temperature Settings (0.0 = deterministic, 1.0 = creative)
+# Used in: worker/llm/groq.py, query_api/llm_router.py, common/query_decomposition.py
+LLM_TEMPERATURE_ENTITY = float(os.getenv("LLM_TEMPERATURE_ENTITY", "0.1"))        # Entity extraction
+LLM_TEMPERATURE_DECOMP = float(os.getenv("LLM_TEMPERATURE_DECOMP", "0.3"))        # Query decomposition
+LLM_TEMPERATURE_SYNTHESIS = float(os.getenv("LLM_TEMPERATURE_SYNTHESIS", "0.7"))  # Response synthesis
+
+# Token Limits (max output tokens per LLM call)
+# Used in: query_api/llm_router.py, common/query_decomposition.py
+LLM_MAX_TOKENS_DECOMP = int(os.getenv("LLM_MAX_TOKENS_DECOMP", "200"))           # Decomposition output
+LLM_MAX_TOKENS_SYNTHESIS = int(os.getenv("LLM_MAX_TOKENS_SYNTHESIS", "500"))     # Final answer
+LLM_MAX_TOKENS_FULL = int(os.getenv("LLM_MAX_TOKENS_FULL", "1500"))              # Full context responses
+
+# ============================================
+# WORKER CONFIGURATION
+# ============================================
+
+# Retry and Backoff (exponential backoff for failed documents)
+# Used in: worker/processors/rag_processor.py, worker/main.py
+MAX_RETRIES = int(os.getenv("MAX_RETRIES", "3"))                                  # Max retries before rejection
+WORKER_BACKOFF_BASE = int(os.getenv("WORKER_BACKOFF_BASE", "30"))                # Initial backoff (seconds)
+WORKER_BACKOFF_DELAYS = [int(x.strip()) for x in os.getenv("WORKER_BACKOFF_DELAYS", "30,60,120,300").split(",")]  # Progressive delays
+WORKER_DOC_DELAY = int(os.getenv("WORKER_DOC_DELAY", "2"))                       # Delay between documents (seconds)
+
+# ============================================
+# DATABASE CONFIGURATION (Vector Indexes)
+# ============================================
+
+# HNSW Index Parameters (pgvector performance tuning)
+# Used in: db_init SQL files, migration scripts
+# Higher m = better recall but more memory (recommended: 16-32)
+# Higher ef_construction = slower build but better index quality (recommended: 64-128)
+HNSW_M = int(os.getenv("HNSW_M", "16"))                                           # Max connections per node
+HNSW_EF_CONSTRUCTION = int(os.getenv("HNSW_EF_CONSTRUCTION", "64"))              # Construction quality
+
+# ============================================
+# API/QUERY CONFIGURATION
+# ============================================
+
+# RAG Query Defaults
+# Used in: query_api/schemas, query_api/routers
+RAG_CHUNK_TOP_K = int(os.getenv("RAG_CHUNK_TOP_K", "15"))                        # Number of chunks to retrieve
+API_DEFAULT_PER_PAGE = int(os.getenv("API_DEFAULT_PER_PAGE", "20"))              # Default pagination size
+
+# ============================================
+# EMBEDDING CONFIGURATION (Gemini-specific)
+# ============================================
+
+# Gemini Embedding Task Type
+# Used in: worker/llm/embeddings.py
+# Possible values: retrieval_document, retrieval_query, semantic_similarity, classification, clustering
+GEMINI_TASK_TYPE = os.getenv("GEMINI_TASK_TYPE", "retrieval_document")
 WORKSPACE = os.getenv("WORKSPACE", "default")
 
 # --- RAG-Anything Config ---
@@ -23,9 +79,9 @@ CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", 512))
 CHUNK_OVERLAP_SIZE = int(os.getenv("CHUNK_OVERLAP_SIZE", 128))
 CONTEXT_WINDOW = int(os.getenv("CONTEXT_WINDOW", 4096))
 LLM_MODEL = os.getenv("WORKER_LLM_MODEL", "gpt-4o-mini")
-EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", 1536))
-EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "openai").strip().lower()  # "openai" or "local"
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")  # OpenAI model
+EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", 768))
+EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "gemini").strip().lower()  # "gemini" or "openai"
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "models/text-embedding-004")  # Gemini model
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").strip().lower()
 LOCAL_LLM_MODEL = os.getenv("LOCAL_LLM_MODEL", "llama3.1:8b-instruct")
 LOCAL_LLM_BASE_URL = os.getenv("LOCAL_LLM_BASE_URL", "http://host.docker.internal:11434").rstrip("/")
@@ -48,6 +104,7 @@ MULTIMODAL_MODEL_PREFIXES = ("gpt-4o", "gpt-4.1", "gpt-4-turbo", "o4")
 PARSER = os.getenv("PARSER", "docling")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 COHERE_API_KEY = os.getenv("COHERE_API_KEY")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 def build_lightrag_kwargs() -> dict:
     """
@@ -57,6 +114,7 @@ def build_lightrag_kwargs() -> dict:
     kwargs = {
         "chunk_token_size": CHUNK_SIZE,
         "chunk_overlap_token_size": CHUNK_OVERLAP_SIZE,
+        "addon_params": {"timeout": 600},  # Reduced from 1200s to 600s for faster failure detection
     }
     
     # Add rerank model function if Cohere API key is available
